@@ -1,0 +1,44 @@
+name: Build report
+description: Tell us what you built, what you measured and what went wrong.
+title: "Build report: "
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Which build?
+      description: The build repo or vehicle name.
+    validations:
+      required: true
+  - type: textarea
+    id: built
+    attributes:
+      label: What did you build?
+      description: Parts, changes from the plan, anything you swapped.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Where did the result come from?
+      options:
+        - SIM ONLY
+        - REAL ROBOT
+        - SIM + REAL
+        - BENCH
+        - FIELD
+    validations:
+      required: true
+  - type: textarea
+    id: measured
+    attributes:
+      label: What did you measure?
+      description: Numbers with units and run counts. "7 of 10 runs" beats "mostly works".
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What went wrong?
+      description: Logs, photos or files help. Say what you tried.
+    validations:
+      required: false
